@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Delete Account</title>
+
+<style>
+
+body {
+font-family: Arial;
+background: #f4f4f4;
+}
+
+.container {
+width: 350px;
+margin: 80px auto;
+background: white;
+padding: 20px;
+border-radius: 10px;
+text-align: center;
+box-shadow: 0 0 10px gray;
+}
+
+input {
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+}
+
+button {
+background: red;
+color: white;
+padding: 10px;
+width: 100%;
+border: none;
+cursor: pointer;
+font-size: 16px;
+}
+
+button:hover {
+background: darkred;
+}
+
+a {
+text-decoration: none;
+color: blue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Delete Account</h2>
+
+<form action="delete.php" method="POST">
+
+<input type="number"
+name="account_no"
+placeholder="Enter Account Number"
+required>
+
+<button type="submit">
+Delete Account
+</button>
+
+</form>
+
+<br>
+
+<a href="index.html">
+← Back to Menu
+</a>
+
+</div>
+
+</body>
+</html>

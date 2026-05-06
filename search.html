@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+<title>Search Account</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f9;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #ffffff;
+    position: fixed;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 20px;
+    color: #007BFF;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #007BFF;
+    color: white;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 30px;
+}
+
+.card {
+    width: 400px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🏦 Bank</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="create.html">➕ Create Account</a>
+<a href="display.php">📋 Display Accounts</a>
+<a href="search.html">🔍 Search Account</a>
+<a href="deposit.html">💰 Deposit</a>
+<a href="withdraw.html">💸 Withdraw</a>
+<a href="export_pdf.php">📄 Export PDF</a>
+<a href="login.html">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<h2>Search Account</h2>
+
+<form action="search.php" method="POST">
+
+<label>Enter Account Number</label>
+
+<input type="text" 
+name="account_no"
+placeholder="Enter Account Number"
+required>
+
+<button type="submit">
+Search Account
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

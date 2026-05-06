@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+<title>Withdraw Money</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f9;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: white;
+    position: fixed;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 20px;
+    color: #dc3545;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: #333;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* Main */
+
+.main {
+    margin-left: 230px;
+    padding: 30px;
+}
+
+/* Card */
+
+.card {
+    width: 400px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b02a37;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🏦 Bank</h2>
+
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="create.html">➕ Create Account</a>
+<a href="display.php">📋 Display Accounts</a>
+<a href="search.html">🔍 Search</a>
+<a href="deposit.html">💰 Deposit</a>
+<a href="withdraw.html">💸 Withdraw</a>
+<a href="export_pdf.php">📄 Export PDF</a>
+<a href="login.html">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<h2>Withdraw Money</h2>
+
+<form action="withdraw.php" method="POST">
+
+<label>Account Number</label>
+
+<input type="text"
+name="account_no"
+placeholder="Enter Account Number"
+required>
+
+<label>Amount</label>
+
+<input type="number"
+name="amount"
+placeholder="Enter Amount"
+required>
+
+<button type="submit">
+
+Withdraw Money
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

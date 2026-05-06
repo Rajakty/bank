@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <style>
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+        }
+
+        .sidebar{
+            width:230px;
+            height:100vh;
+            background:#2c3e50;
+            position:fixed;
+            top:0;
+            left:0;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            padding:20px 0;
+            margin:0;
+            border-bottom:1px solid #34495e;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            padding:14px 18px;
+            text-decoration:none;
+            border-bottom:1px solid #34495e;
+        }
+
+        .sidebar a:hover{
+            background:#1abc9c;
+        }
+
+        .main{
+            margin-left:230px;
+            padding:30px;
+        }
+
+        .form-box{
+            width:450px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 8px #ccc;
+        }
+
+        .form-box h2{
+            margin-top:0;
+            color:#2c3e50;
+        }
+
+        label{
+            display:block;
+            margin-top:10px;
+            margin-bottom:5px;
+            color:#333;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:8px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#1abc9c;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#16a085;
+        }
+
+        .error{
+            color:red;
+            font-size:14px;
+            margin-bottom:10px;
+        }
+
+        .success{
+            color:green;
+            font-size:14px;
+            margin-bottom:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin_dashboard.php">Dashboard</a>
+    <a href="create.html">Create Account</a>
+    <a href="display.php">Display Accounts</a>
+    <a href="transactions.php">Transactions</a>
+    <a href="logout.php">Logout</a>
+</div>
+
+<div class="main">
+    <div class="form-box">
+        <h2>Create Account</h2>
+
+        <form action="create.php" method="POST" enctype="multipart/form-data" autocomplete="off" onsubmit="return validateForm()">
+
+            <label>Account Number</label>
+            <input type="number" name="account_no" required>
+
+            <label>Name</label>
+            <input type="text"
+                   name="name"
+                   pattern="[A-Za-z ]+"
+                   title="Only letters and spaces allowed"
+                   required>
+
+            <label>Email</label>
+            <input type="text"
+                   name="email"
+                   id="email"
+                   placeholder="Enter full email like raj1@gmail.com"
+                   onkeyup="validateEmail()"
+                   required>
+            <div id="emailMessage" class="error"></div>
+
+            <label>Phone</label>
+            <input type="text"
+                   name="phone"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   title="Enter 10 digit number only"
+                   required>
+
+            <label>Balance</label>
+            <input type="number" name="balance" min="0" required>
+
+            <label>Upload Photo</label>
+            <input type="file" name="photo">
+
+            <button type="submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<script><script>
+function validateEmail() {
+    var email = document.getElementById("email").value.trim();
+    var emailMessage = document.getElementById("emailMessage");
+
+    var validDomains = ["gmail.com", "yahoo.com", "outlook.com"];
+
+    if (email === "") {
+        emailMessage.innerHTML = "";
+        return false;
+    }
+
+    var parts = email.split("@");
+
+    if (parts.length !== 2) {
+        emailMessage.innerHTML = "Invalid email format";
+        emailMessage.className = "error";
+        return false;
+    }
+
+    var domain = parts[1].toLowerCase();
+
+    if (!validDomains.includes(domain)) {
+        emailMessage.innerHTML = "Only gmail.com, yahoo.com, outlook.com allowed";
+        emailMessage.className = "error";
+        return false;
+    }
+
+    emailMessage.innerHTML = "Valid Email";
+    emailMessage.className = "success";
+    return true;
+}
+
+function validateForm() {
+    return validateEmail();
+}
+</script>
+
+function validateForm() {
+    return validateEmail();
+}
+</script>
+
+</body>
+</html>

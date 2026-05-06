@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modify Account</title>
+
+<style>
+
+body {
+font-family: Arial;
+background: #f4f4f4;
+}
+
+.container {
+width: 350px;
+margin: 80px auto;
+background: white;
+padding: 20px;
+border-radius: 10px;
+text-align: center;
+box-shadow: 0 0 10px gray;
+}
+
+input {
+width: 100%;
+padding: 10px;
+margin: 8px 0;
+}
+
+button {
+background: orange;
+color: white;
+padding: 10px;
+width: 100%;
+border: none;
+cursor: pointer;
+font-size: 16px;
+}
+
+button:hover {
+background: darkorange;
+}
+
+a {
+text-decoration: none;
+color: blue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Update Account</h2>
+
+<form action="modify.php" method="POST">
+
+<input type="number"
+name="account_no"
+placeholder="Enter Account Number"
+required>
+
+<input type="text"
+name="name"
+placeholder="Enter New Name"
+required>
+
+<input type="text"
+name="phone"
+placeholder="Enter New Phone"
+required>
+
+<input type="number"
+name="balance"
+placeholder="Enter New Balance"
+required>
+
+<button type="submit">
+Update Account
+</button>
+
+</form>
+
+<br>
+
+<a href="index.html">
+← Back to Menu
+</a>
+
+</div>
+
+</body>
+</html>
